@@ -1,55 +1,118 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+==============================================================================
+SYNC IMPACT REPORT
+==============================================================================
+Version change: None (initial ratification) → 1.0.0
+
+Modified principles: N/A (initial constitution)
+Added sections: All sections
+Removed sections: N/A
+
+Templates requiring updates:
+  ✅ .specify/templates/plan-template.md - Reviewed (Constitution Check section in place)
+  ✅ .specify/templates/spec-template.md - Reviewed (alignment maintained)
+  ✅ .specify/templates/tasks-template.md - Reviewed (structure aligned)
+  ✅ Command templates - N/A (no files found in .specify/templates/commands/)
+  ✅ Runtime guidance - README.md does not exist (will be created)
+
+Follow-up TODOs: None
+
+Version bump rationale:
+  - Initial ratification of project constitution
+  - Establishes all core principles, standards, constraints, and governance
+
+==============================================================================
+-->
+
+# Todo In-Memory Python Console App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Correctness
+All features (Add, Delete, Update, View, Mark Complete) MUST work as specified. This is a non-negotiable requirement for acceptance. Rationale: The application cannot deliver value without functional completeness.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Clean Code
+Code MUST be modular, readable, and maintainable Python following PEP8 conventions. Use meaningful names and clear structure. Rationale: Maintainability and clarity are critical for iterative development and team collaboration.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Spec-Driven Development
+Full Spec-Kit Plus workflow MUST be followed. No manual coding outside of Claude-guided implementation. Rationale: Ensures traceability from user requirements through implementation and validates decisions.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### In-Memory Storage
+Tasks MUST reside in program memory only. No external database or persistence layer. Rationale: Phase I scope intentionally limited to in-memory operations for simplicity and rapid iteration.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Traceability
+Implementation MUST be linked to spec files. Every code change must reference specific requirements. Rationale: Enables verification that all features are implemented according to specification.
 
-### [PRINCIPLE_6_NAME]
+## Key Standards
 
+### Technology Stack
+- **Python Version**: 3.13+
+- **Runtime Environment**: UV environment
+- **Code Conventions**: PEP8 compliance enforced
+- **Variable/Function Naming**: Meaningful, self-documenting names
 
-[PRINCIPLE__DESCRIPTION]
+### Feature Coverage
+All 5 basic features MUST be implemented:
+- Add task
+- Delete task
+- Update task
+- View tasks
+- Mark task as Complete/Incomplete
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Task Data Structure
+Each task MUST contain:
+- **ID**: Unique identifier
+- **Title**: Task title
+- **Description**: Optional detailed description
+- **Status**: Current state (complete/incomplete)
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Project Structure
+Repository MUST follow this layout:
+```
+/src                → Python code
+/specs_history      → Feature specifications
+/README.md          → Setup instructions
+/CLAUDE.md          → Claude Code instructions
+```
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Constraints
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- **No External Database**: All storage must be in-memory during program execution
+- **Console-Only Interface**: No GUI, web interface, or mobile interface in Phase I
+- **No Manual Coding**: All implementation must be guided by Claude through Spec-Kit Plus workflow
+
+## Success Criteria
+
+A working console application demonstrating:
+- Add task functionality
+- View tasks functionality (single task or all tasks)
+- Update task functionality
+- Delete task functionality
+- Mark task as Complete/Incomplete
+
+Features MUST be traceable to specifications. Code MUST be clean, maintainable, and repository structured for review.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Procedure
+Amendments to this constitution require:
+1. Documentation of the proposed change
+2. Approval rationale explaining the necessity
+3. Migration plan for existing code or specifications
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Versioning Policy
+Constitution versioning follows semantic versioning:
+- **MAJOR**: Backward-incompatible governance changes or principle removals
+- **MINOR**: New principles or material guidance expansions
+- **PATCH**: Clarifications, wording improvements, non-semantic refinements
+
+### Compliance Review
+All feature plans MUST pass the Constitution Check before implementation begins. Review MUST verify:
+- Technology stack compliance (Python 3.13+, UV environment)
+- Feature coverage completeness
+- Project structure adherence
+- Constraint satisfaction
+
+For runtime development guidance, reference this constitution and the feature specifications in `/specs_history/`.
+
+**Version**: 1.0.0 | **Ratified**: 2025-12-31 | **Last Amended**: 2025-12-31
